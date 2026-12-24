@@ -1,0 +1,824 @@
+.clinic-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: #000;
+}
+
+.clinic-header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  letter-spacing: 0.01em;
+}
+
+.clinic-header button {
+  padding: 9px 18px;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  color: #fff;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clinic-header button:hover {
+  color: #000;
+  background: #fff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clinic-header .notification-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 50%;
+}
+
+.notification-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notification-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border: 2px solid #000;
+  border-radius: 12px;
+  color: #fff;
+  background: #d33;
+  font-size: 0.72rem;
+  line-height: 17px;
+  text-align: center;
+}
+
+.app-shell {
+  min-height: calc(100vh - 72px);
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(72, 187, 120, 0.13), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.12), transparent 28%),
+    #f5f8f7;
+}
+
+.availability-card {
+  width: min(100%, 620px);
+  padding: 42px;
+  border: 1px solid #dce7e3;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(30, 70, 60, 0.12);
+}
+
+.availability-card.patient-card {
+  width: min(100%, 980px);
+}
+
+.card-header {
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #087f5b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.card-header h1 {
+  margin: 0 0 10px;
+  color: #102a25;
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.card-header p {
+  max-width: 480px;
+  color: #60736e;
+  line-height: 1.6;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend,
+.availability-details label {
+  display: block;
+  margin-bottom: 12px;
+  color: #1d3a34;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.radio-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.radio-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 86px;
+  padding: 18px;
+  border: 1px solid #d6e2de;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.radio-card:hover {
+  border-color: #8cc8b6;
+}
+
+.radio-card:has(input:checked) {
+  border-color: #099268;
+  background: #f1fbf7;
+  box-shadow: 0 0 0 3px rgba(9, 146, 104, 0.09);
+}
+
+.radio-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-mark {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  border: 2px solid #9bacA7;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.radio-card input:checked + .radio-mark {
+  border: 6px solid #099268;
+}
+
+.radio-card input:focus-visible + .radio-mark {
+  outline: 3px solid rgba(9, 146, 104, 0.25);
+  outline-offset: 3px;
+}
+
+.radio-card strong,
+.radio-card small {
+  display: block;
+}
+
+.radio-card strong {
+  margin-bottom: 5px;
+  color: #16352e;
+  font-size: 0.95rem;
+}
+
+.radio-card small {
+  color: #71827d;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.availability-details {
+  display: grid;
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid #e4ece9;
+  animation: reveal 220ms ease-out;
+}
+
+.availability-entry {
+  margin-bottom: 22px;
+  padding: 20px;
+  border: 1px solid #dce7e3;
+  border-radius: 14px;
+  background: #fbfdfc;
+}
+
+.entry-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  color: #16352e;
+}
+
+.remove-entry,
+.add-entry {
+  border: 0;
+  color: #9f2d2d;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-entry {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed #82bba9;
+  border-radius: 10px;
+  color: #087f5b;
+  background: #f1fbf7;
+}
+
+.time-range {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+select {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 14px 42px 14px 14px;
+  border: 1px solid #ceddd8;
+  border-radius: 10px;
+  color: #1d3a34;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.login-label {
+  display: block;
+  margin: 22px 0 12px;
+  color: #1d3a34;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.mobile-input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ceddd8;
+  border-radius: 10px;
+  color: #1d3a34;
+  background: #fff;
+}
+
+.mobile-input:focus {
+  border-color: #099268;
+  outline: 3px solid rgba(9, 146, 104, 0.14);
+}
+
+.text-button {
+  display: block;
+  margin: 18px auto 0;
+  padding: 8px;
+  border: 0;
+  color: #087f5b;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[type='submit']:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+select:focus {
+  border-color: #099268;
+  outline: 3px solid rgba(9, 146, 104, 0.14);
+}
+
+button[type='submit'] {
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  background: #087f5b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+button[type='submit']:hover {
+  background: #06694b;
+}
+
+button[type='submit']:active {
+  transform: translateY(1px);
+}
+
+button[type='submit']:focus-visible {
+  outline: 3px solid rgba(8, 127, 91, 0.28);
+  outline-offset: 3px;
+}
+
+.form-message {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form-message.success {
+  color: #087f5b;
+  background: #eaf9f3;
+}
+
+.form-message.error {
+  color: #9f2d2d;
+  background: #fff1f1;
+}
+
+.medicine-request-empty {
+  padding: 18px;
+  border-radius: 12px;
+  color: #60736e;
+  background: #f2f6f5;
+}
+
+.back-button {
+  margin-top: 24px;
+}
+
+.medicine-request-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #dce7e3;
+}
+
+.medicine-request-tabs button {
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: #60736e;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.medicine-request-tabs button.active {
+  border-bottom-color: #087f5b;
+  color: #087f5b;
+}
+
+.medicine-request-search {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.medicine-request-search label {
+  color: #1d3a34;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.medicine-request-search input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ceddd8;
+  border-radius: 9px;
+  color: #1d3a34;
+  background: #fff;
+  font: inherit;
+}
+
+.medicine-request-search input:focus {
+  border-color: #087f5b;
+  outline: 3px solid rgba(9, 146, 104, 0.12);
+}
+
+.medicine-request-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #dce7e3;
+  border-radius: 14px;
+}
+
+.medicine-request-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.medicine-request-table th,
+.medicine-request-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e4ece9;
+  color: #1d3a34;
+}
+
+.medicine-request-table th {
+  color: #60736e;
+  background: #f7f9f8;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.medicine-request-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.medicine-request-table tbody tr:hover {
+  background: #fbfdfc;
+}
+
+.request-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.request-action {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #b7d2ca;
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.request-action svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.request-action.complete {
+  color: #087f5b;
+}
+
+.request-action.cancel {
+  color: #9f2d2d;
+}
+
+.request-action:hover {
+  background: #f1fbf7;
+}
+
+.request-action.cancel:hover {
+  background: #fff1f1;
+}
+
+.request-status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #60736e;
+  background: #f2f6f5;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(16, 42, 37, 0.55);
+}
+
+.confirmation-modal {
+  width: min(100%, 440px);
+  padding: 28px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(16, 42, 37, 0.28);
+}
+
+.confirmation-modal h2 {
+  margin: 0 0 10px;
+  color: #102a25;
+}
+
+.confirmation-modal p {
+  color: #60736e;
+  line-height: 1.5;
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.confirmation-actions button {
+  padding: 10px 18px;
+}
+
+.availability-status {
+  display: flex;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid #dce7e3;
+  border-radius: 14px;
+}
+
+.availability-list {
+  display: grid;
+  gap: 14px;
+}
+
+.availability-status.available {
+  border-color: #a9d8c8;
+  background: #f1fbf7;
+}
+
+.availability-status.unavailable {
+  border-color: #edcaca;
+  background: #fff7f7;
+}
+
+.availability-status.empty {
+  display: block;
+  background: #f7f9f8;
+}
+
+.availability-status strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #16352e;
+}
+
+.availability-status p {
+  margin: 10px 0 0;
+  color: #60736e;
+  line-height: 1.5;
+}
+
+.availability-status p span {
+  display: block;
+  margin-bottom: 3px;
+  color: #71827d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #087f5b;
+}
+
+.unavailable .status-dot {
+  background: #b23b3b;
+}
+
+.refresh-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px 20px;
+  border: 1px solid #b7d2ca;
+  border-radius: 10px;
+  color: #087f5b;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.patient-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.patient-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #b7d2ca;
+  border-radius: 9px;
+  color: #087f5b;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.patient-action svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.patient-action:hover:not(:disabled) {
+  background: #f1fbf7;
+}
+
+.patient-action.danger {
+  color: #9f2d2d;
+}
+
+.patient-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.patient-form {
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid #dce7e3;
+  border-radius: 14px;
+  background: #fbfdfc;
+}
+
+.patient-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.patient-form label {
+  display: grid;
+  gap: 8px;
+  color: #1d3a34;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.patient-form input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #ceddd8;
+  border-radius: 9px;
+  color: #1d3a34;
+  background: #fff;
+}
+
+.patient-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.patient-form-actions button {
+  width: auto;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #b7d2ca;
+  border-radius: 9px;
+  color: #087f5b;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.patient-form-actions button[type='submit'] {
+  border-color: #087f5b;
+  color: #fff;
+  background: #087f5b;
+}
+
+.patient-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #dce7e3;
+  border-radius: 14px;
+}
+
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.patient-table th,
+.patient-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e4ece9;
+  color: #1d3a34;
+}
+
+.patient-table th {
+  color: #60736e;
+  background: #f7f9f8;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.patient-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.patient-table tbody tr:hover {
+  background: #fbfdfc;
+}
+
+.patient-table input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #087f5b;
+  cursor: pointer;
+}
+
+.patient-table .checkbox-column {
+  width: 52px;
+  text-align: center;
+}
+
+.patient-table .empty-table {
+  padding: 32px;
+  color: #60736e;
+  text-align: center;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 560px) {
+  .clinic-header {
+    padding: 16px 14px;
+  }
+
+  .clinic-header h1 {
+    font-size: 1.15rem;
+  }
+
+  .clinic-header button {
+    padding: 8px 12px;
+  }
+
+  .app-shell {
+    padding: 20px 14px;
+  }
+
+  .availability-card {
+    padding: 28px 20px;
+    border-radius: 18px;
+  }
+
+  .radio-options {
+    grid-template-columns: 1fr;
+  }
+
+  .time-range {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .patient-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
