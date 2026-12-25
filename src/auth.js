@@ -1,4 +1,4 @@
-export const DOCTOR_MOBILE_NUMBER = '8122727341'
+export const DOCTOR_MOBILE_NUMBER = '9940379979'
 
 const API_URL = (
   import.meta.env.VITE_API_URL || 'http://localhost:5000'
