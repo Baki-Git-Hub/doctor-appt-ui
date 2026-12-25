@@ -253,7 +253,7 @@ function PatientManagement({ userId }) {
     event.preventDefault()
 
     if (!form.cardNumber.trim() || !form.patientName.trim()) {
-      setMessage('Card number and patient name are required.')
+      setMessage('Reference number and patient name are required.')
       return
     }
 
@@ -511,7 +511,7 @@ function PatientManagement({ userId }) {
           <strong>{formMode === 'add' ? 'Add Record' : 'Edit Record'}</strong>
           <div className="patient-form-grid">
             <label>
-              Card number
+              Reference number
               <input
                 name="cardNumber"
                 value={form.cardNumber}
@@ -572,7 +572,7 @@ function PatientManagement({ userId }) {
                   aria-label="Select all patient records"
                 />
               </th>
-              <th>Card number</th>
+              <th>Reference number</th>
               <th>Patient name</th>
               <th>Last visited</th>
             </tr>
@@ -641,7 +641,7 @@ function PatientManagement({ userId }) {
               <thead>
                 <tr>
                   <th>S. No</th>
-                  <th>Card number</th>
+                  <th>Reference number</th>
                   <th>Patient name</th>
                   <th>Requested on</th>
                   <th>Status</th>

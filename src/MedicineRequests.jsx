@@ -215,7 +215,7 @@ function MedicineRequests({ onBack, userId, onRequestUpdated }) {
             <thead>
               <tr>
                 <th>S. No</th>
-                <th>Card number</th>
+                <th>Reference number</th>
                 <th>Patient name</th>
                 <th>Action</th>
               </tr>
